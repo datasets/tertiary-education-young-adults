@@ -18,4 +18,4 @@ Eurostat, [Population by educational attainment level, sex and age, main indicat
 
 ## Upkeep
 
-Updated yearly. A GitHub Actions job checks Eurostat monthly, rebuilds the file with `python3 scripts/build.py`, runs a data check (no empty, shrunken or reshaped files) and commits to the main branch if it passes. Eurostat adds each year's figures in spring and sometimes revises earlier years.
+Updated annually. A GitHub Actions job checks Eurostat monthly, rebuilds the file with `python3 scripts/build.py`, runs a data check (no empty, shrunken or reshaped files) and commits to the main branch if it passes. Eurostat adds each year's figures in spring and sometimes revises earlier years.
