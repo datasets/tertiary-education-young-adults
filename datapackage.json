@@ -1,0 +1,225 @@
+{
+  "name": "tertiary-education-young-adults",
+  "title": "Young Adults with a Degree in European Countries since 1992",
+  "description": "45% of 25 to 34 year olds in the EU had a degree or other tertiary qualification in 2025, almost double the 23% of 2002 and just short of the EU's 2030 target of 45%; young women (51%) are far ahead of young men (39%), in every country. The share by country, for women and men, since 1992, from Eurostat's Labour Force Survey. Updated yearly.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Population by educational attainment level, sex and age (%) - main indicators (edat_lfse_03), EU Labour Force Survey",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_03/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "tertiary-attainment",
+      "path": "data/tertiary-attainment.csv",
+      "title": "Share of 25 to 34 year olds with tertiary education, by country and sex",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "geo_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "geo_code",
+            "type": "string",
+            "description": "Eurostat geography code (EL is Greece; EU27_2020 the EU of 27, EA21 the euro area of 21)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area name."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the Labour Force Survey."
+          },
+          {
+            "name": "total_pct",
+            "type": "number",
+            "description": "25 to 34 year olds with tertiary education (ISCED 2011 levels 5 to 8: short-cycle tertiary, bachelor's, master's, doctorate or equivalent), per cent of the age group."
+          },
+          {
+            "name": "women_pct",
+            "type": "number",
+            "description": "Same, women, per cent of women aged 25 to 34."
+          },
+          {
+            "name": "men_pct",
+            "type": "number",
+            "description": "Same, men, per cent of men aged 25 to 34."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Eurostat's flags for the year: break in series, definition differs, low reliability."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "eu-women-men",
+      "title": "Young women in the EU are far more likely than young men to have a degree",
+      "description": "Share of 25 to 34 year olds with tertiary education in the EU (27 countries), women and men, per cent, since 2002, with the EU's 2030 target of 45% for all young adults (Eurostat, Labour Force Survey; series breaks in 2014 and 2021).",
+      "resources": [
+        "tertiary-attainment"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.geo_code == 'EU27_2020'"
+              },
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "fold": [
+                  "women_pct",
+                  "men_pct"
+                ],
+                "as": [
+                  "k",
+                  "v"
+                ]
+              },
+              {
+                "filter": "datum.v != null && datum.v !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.v)",
+                "as": "pct"
+              },
+              {
+                "calculate": "datum.k == 'women_pct' ? 'Women' : 'Men'",
+                "as": "Sex"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 2002,
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 12
+                }
+              },
+              "y": {
+                "field": "pct",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    60
+                  ]
+                },
+                "axis": {
+                  "title": "Share of 25 to 34 year olds with a degree (%)"
+                }
+              },
+              "color": {
+                "field": "Sex",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Women",
+                    "Men"
+                  ],
+                  "range": [
+                    "#c2410c",
+                    "#111827"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "Sex"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "%"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "y": {
+                "datum": 45
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "dy": -7,
+              "color": "#6b7280",
+              "fontSize": 11
+            },
+            "encoding": {
+              "x": {
+                "datum": 2002
+              },
+              "y": {
+                "datum": 45
+              },
+              "text": {
+                "value": "EU 2030 target for all young adults: 45%"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
