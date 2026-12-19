@@ -67,7 +67,7 @@
           {
             "name": "notes",
             "type": "string",
-            "description": "Eurostat's flags for the year: break in series, definition differs, low reliability."
+            "description": "Eurostat's flags on the year's total, women's or men's figure: break in series, definition differs, low reliability."
           }
         ]
       }
@@ -195,6 +195,11 @@
               "y": {
                 "datum": 45
               }
+            },
+            "data": {
+              "values": [
+                {}
+              ]
             }
           },
           {
@@ -216,6 +221,11 @@
               "text": {
                 "value": "EU 2030 target for all young adults: 45%"
               }
+            },
+            "data": {
+              "values": [
+                {}
+              ]
             }
           }
         ]
