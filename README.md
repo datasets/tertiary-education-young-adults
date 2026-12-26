@@ -1,4 +1,4 @@
-45% of 25 to 34 year olds in the EU had a degree or other tertiary qualification in 2025, almost double the 23% of 2002, and the EU is just short of its target of 45% by 2030. Young women are far ahead: 51% of them had a degree, against 39% of young men. This dataset gives the share of young adults with tertiary education in every EU country and several neighbours since 1992, for women and men, from Eurostat's Labour Force Survey.
+45% of 25 to 34 year olds in the EU had a degree or other tertiary qualification in 2025, almost double the 23% of 2002, and the EU is just short of its target of 45% by 2030. Young women are far ahead: 51% of them had a degree, against 39% of young men. This dataset gives the share of young adults with tertiary education in every EU country and several neighbours, for women and men, from as early as 1992, from Eurostat's Labour Force Survey.
 
 ## What stands out
 
@@ -8,7 +8,7 @@
 
 ## Data
 
-- `data/tertiary-attainment.csv`: one row per country per year: the share of 25 to 34 year olds with tertiary education, in total and for women and men, with Eurostat's notes on breaks in the series and less reliable figures. It covers the EU, the euro area, the 27 member states, and Iceland, Norway, Switzerland, the United Kingdom (to 2019), Türkiye and Western Balkan countries where Eurostat has figures.
+- `data/tertiary-attainment.csv`: one row per country per year: the share of 25 to 34 year olds with tertiary education, in total and for women and men, with Eurostat's notes on breaks in the series and less reliable figures. It covers the EU, the euro area, the 27 member states, and Iceland, Norway, Switzerland, the United Kingdom (to 2019), Türkiye and Western Balkan countries where Eurostat has figures. Nine of today's EU countries start in 1992, the rest between 1993 and 2002; the EU average starts in 2002.
 
 "Tertiary education" means ISCED 2011 levels 5 to 8: short-cycle tertiary courses, bachelor's, master's and doctoral degrees or their equivalents. The figures come from the EU Labour Force Survey, a household survey. Changes in survey methods and in the education classification break the series in some countries and years (EU-wide in 2014 and 2021); the notes column marks them, so compare across those years with care. The EU target is from the 2021 Council resolution on the European Education Area.
 
